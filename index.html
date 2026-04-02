@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali — A Story Worth Telling</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #1a1510;
+    --warm: #241d14;
+    --amber: #e8943a;
+    --rust: #c4622a;
+    --navy: #0e1520;
+    --forest: #1a2e1e;
+    --ink: #f0e6d0;
+    --mid: #a89878;
+    --soft-pink: #c4846a;
+    --tape: rgba(232,148,58,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    line-height: 1.85;
+    cursor: default;
+  }
+
+  /* Warm paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(232,148,58,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(196,98,42,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 40%, rgba(180,100,60,0.05) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── CASSETTE HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(120px, 25vw, 260px);
+    color: rgba(212,130,58,0.06);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    z-index: 0;
+  }
+
+  .cassette {
+    width: clamp(180px, 30vw, 240px);
+    margin-bottom: 40px;
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-label {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(16px, 3vw, 20px);
+    color: var(--amber);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease forwards 0.3s;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(56px, 12vw, 120px);
+    color: var(--ink);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease forwards 0.5s;
+    opacity: 0;
+  }
+
+  .hero-title .amp {
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: var(--mid);
+    max-width: 420px;
+    margin: 24px auto 0;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 0.8s ease forwards 0.7s;
+    opacity: 0;
+  }
+
+  .side-label {
+    position: absolute;
+    right: clamp(20px, 5vw, 60px);
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Caveat', cursive;
+    font-size: 14px;
+    color: var(--mid);
+    animation: bounce 2s ease-in-out infinite 1.5s, fadeIn 0.8s ease forwards 1.2s;
+    opacity: 0;
+    z-index: 1;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── TRACK DIVIDERS ── */
+  .track-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 60px clamp(24px, 8vw, 100px) 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .track-num {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 64px;
+    color: rgba(212,130,58,0.15);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .track-line {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--amber) 0px,
+      var(--amber) 4px,
+      transparent 4px,
+      transparent 10px
+    );
+    opacity: 0.4;
+  }
+
+  .track-name {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px clamp(24px, 8vw, 60px) 80px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 32px;
+  }
+
+  .section-title .color {
+    color: var(--amber);
+  }
+
+  .section p {
+    margin-bottom: 22px;
+    color: #c0b090;
+  }
+
+  /* ── STICKY NOTE ── */
+  .sticky {
+    background: #2a2418;
+    padding: 24px 28px;
+    margin: 40px 0;
+    position: relative;
+    box-shadow: 2px 3px 12px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.3);
+    transform: rotate(-1.2deg);
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    line-height: 1.5;
+    color: #d4c4a0;
+  }
+
+  .sticky::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 16px;
+    background: var(--tape);
+    border-radius: 2px;
+  }
+
+  .sticky.right {
+    transform: rotate(1deg);
+  }
+
+  .sticky.right::before {
+    left: auto;
+    right: 30px;
+    transform: none;
+  }
+
+  /* ── POLAROID ── */
+  .polaroid-row {
+    display: flex;
+    gap: 20px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+  }
+
+  .polaroid {
+    background: #1e1a14;
+    border: 1px solid #3a3020;
+    padding: 14px 14px 40px;
+    box-shadow: 2px 4px 16px rgba(0,0,0,0.5);
+    flex: 1;
+    min-width: 140px;
+    max-width: 200px;
+    text-align: center;
+    position: relative;
+  }
+
+  .polaroid:nth-child(1) { transform: rotate(-2deg); }
+  .polaroid:nth-child(2) { transform: rotate(1.5deg); margin-top: 16px; }
+  .polaroid:nth-child(3) { transform: rotate(-1deg); margin-top: 8px; }
+  .polaroid:nth-child(4) { transform: rotate(2.5deg); margin-top: 20px; }
+
+  .polaroid-img {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(28px, 6vw, 40px);
+    margin-bottom: 0;
+  }
+
+  .polaroid-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: var(--mid);
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  /* ── STAT TAPE ── */
+  .stat-tape {
+    background: var(--navy);
+    color: white;
+    padding: 28px 32px;
+    margin: 40px 0;
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .stat-tape::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+      to right,
+      var(--amber) 0, var(--amber) 8px,
+      transparent 8px, transparent 16px
+    );
+  }
+
+  .tape-stat {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 0 16px;
+  }
+
+  .tape-stat:last-child { border-right: none; }
+
+  .tape-num {
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--amber);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .tape-label {
+    font-family: 'Caveat', cursive;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--amber) 0, var(--amber) 6px,
+      transparent 6px, transparent 12px
+    );
+    opacity: 0.5;
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 36px;
+    padding-left: 0;
+  }
+
+  .tl-dot {
+    width: 58px;
+    height: 58px;
+    background: #221c12;
+    border: 2px solid var(--amber);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Caveat', cursive;
+    font-size: 11px;
+    color: var(--rust);
+    text-align: center;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+
+  .tl-content {
+    padding-top: 14px;
+    flex: 1;
+  }
+
+  .tl-content strong {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .tl-content span {
+    color: #a09070;
+    font-size: 15px;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 4px solid var(--amber);
+    padding: 20px 28px;
+    margin: 40px 0;
+    background: #221c12;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '\201C';
+    font-family: 'Abril Fatface', cursive;
+    font-size: 80px;
+    color: var(--amber);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    line-height: 1;
+  }
+
+  .pull-quote p {
+    font-style: italic;
+    font-size: clamp(17px, 3vw, 21px);
+    color: var(--ink);
+    margin: 0 !important;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── NOUR CARD ── */
+  .nour-card {
+    background: #1e1a14;
+    border: 1px solid rgba(232,148,58,0.3);
+    padding: 36px;
+    margin: 40px 0;
+    position: relative;
+    box-shadow: 4px 4px 0 var(--amber);
+  }
+
+  .nour-card-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 28px;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+
+  .nour-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .trait {
+    background: var(--warm);
+    border: 1px solid rgba(212,130,58,0.3);
+    padding: 5px 14px;
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    color: var(--rust);
+    border-radius: 20px;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: #080c14;
+    color: white;
+    padding: clamp(60px, 10vw, 120px) clamp(24px, 8vw, 100px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: '♥';
+    position: absolute;
+    font-size: 400px;
+    color: rgba(255,255,255,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .closing-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-eyebrow {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    color: var(--soft-pink);
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+  }
+
+  .closing-main {
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 40px;
+    color: white;
+  }
+
+  .closing-main .gold { color: var(--amber); }
+
+  .closing-body {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .closing-sig {
+    margin-top: 56px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--amber);
+  }
+
+  /* ── WAVEFORM decoration ── */
+  .waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin: 48px 0 32px;
+    height: 40px;
+  }
+
+  .waveform span {
+    display: block;
+    width: 3px;
+    background: var(--amber);
+    border-radius: 2px;
+    opacity: 0.5;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+
+  .waveform span:nth-child(1)  { height: 8px;  animation-delay: 0s; }
+  .waveform span:nth-child(2)  { height: 20px; animation-delay: 0.1s; }
+  .waveform span:nth-child(3)  { height: 32px; animation-delay: 0.2s; }
+  .waveform span:nth-child(4)  { height: 18px; animation-delay: 0.3s; }
+  .waveform span:nth-child(5)  { height: 38px; animation-delay: 0.4s; }
+  .waveform span:nth-child(6)  { height: 24px; animation-delay: 0.5s; }
+  .waveform span:nth-child(7)  { height: 14px; animation-delay: 0.6s; }
+  .waveform span:nth-child(8)  { height: 30px; animation-delay: 0.7s; }
+  .waveform span:nth-child(9)  { height: 22px; animation-delay: 0.6s; }
+  .waveform span:nth-child(10) { height: 36px; animation-delay: 0.5s; }
+  .waveform span:nth-child(11) { height: 16px; animation-delay: 0.4s; }
+  .waveform span:nth-child(12) { height: 28px; animation-delay: 0.3s; }
+  .waveform span:nth-child(13) { height: 12px; animation-delay: 0.2s; }
+  .waveform span:nth-child(14) { height: 34px; animation-delay: 0.1s; }
+  .waveform span:nth-child(15) { height: 10px; animation-delay: 0s; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(1); opacity: 0.5; }
+    50% { transform: scaleY(1.4); opacity: 0.9; }
+  }
+
+  /* Horizontal rule styled as cassette tape */
+  .tape-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 clamp(24px, 8vw, 100px);
+    max-width: 900px;
+    margin: 0 auto;
+    opacity: 0.5;
+  }
+
+  .tape-rule-line {
+    flex: 1;
+    height: 1px;
+    background: var(--amber);
+    opacity: 0.4;
+  }
+
+  .tape-rule-circle {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--amber);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 500px) {
+    .stat-tape { flex-wrap: wrap; }
+    .tape-stat { min-width: 45%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px; }
+    .polaroid-row { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-text">ALI</div>
+
+  <!-- SVG Cassette -->
+  <svg class="cassette" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="4" width="232" height="142" rx="12" fill="#2c3e6b" stroke="#d4823a" stroke-width="2"/>
+    <rect x="14" y="14" width="212" height="122" rx="8" fill="#1a2540"/>
+    <!-- label area -->
+    <rect x="30" y="22" width="180" height="80" rx="4" fill="#fdf6e3"/>
+    <text x="120" y="52" font-family="serif" font-size="16" font-weight="bold" fill="#2c3e6b" text-anchor="middle">SIDE A</text>
+    <text x="120" y="70" font-family="serif" font-size="9" fill="#7a6a50" text-anchor="middle">A Story Worth Telling</text>
+    <text x="120" y="84" font-family="serif" font-size="8" fill="#d4823a" text-anchor="middle">Cairo, Egypt · 2021–2026</text>
+    <!-- reels -->
+    <circle cx="80" cy="118" r="16" fill="#2c3e6b" stroke="#d4823a" stroke-width="1.5"/>
+    <circle cx="80" cy="118" r="7" fill="#d4823a" opacity="0.4"/>
+    <circle cx="80" cy="118" r="3" fill="#d4823a"/>
+    <circle cx="160" cy="118" r="16" fill="#2c3e6b" stroke="#d4823a" stroke-width="1.5"/>
+    <circle cx="160" cy="118" r="7" fill="#d4823a" opacity="0.4"/>
+    <circle cx="160" cy="118" r="3" fill="#d4823a"/>
+    <!-- tape window -->
+    <path d="M102 105 Q120 98 138 105" stroke="#d4823a" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </svg>
+
+  <div class="hero-label">♪ Now playing — A true story</div>
+  <h1 class="hero-title">Ali <span class="amp">&</span><br>the girl called Nour</h1>
+  <p class="hero-subtitle">Four years of silence, running, and slowly learning how to let someone in.</p>
+  <div class="side-label">Side A</div>
+  <div class="scroll-hint">▼ press play</div>
+</section>
+
+<!-- ── TRACK 1 ── -->
+<div class="track-label">
+  <div class="track-num">01</div>
+  <div class="track-line"></div>
+  <div class="track-name">The boy from Banha</div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">He built himself<br><span class="color">from scratch.</span></h2>
+
+  <p>Before Cairo, before everything — there was Banha, and a school called Mostafa Kamel. For years, he was the kid everyone picked on. For everything. The bullying carved something deep: a belief that being seen leads to pain.</p>
+
+  <p>So he moved to Cairo, entered Alabtal Language School in sixth primary, and quietly started over. First prep, he was loud, rude, running with the wrong crowd and blasting mahraganat. But under all that noise? An excellent student. Polite to teachers, kind to parents, holding a secret gentleness nobody could see.</p>
+
+  <div class="sticky">
+    "I had good grades the whole time. I just had a bad friend at this period."<br>
+    <small style="font-size:13px; color: var(--mid);">— Ali, 16</small>
+  </div>
+
+  <p>Then one summer, everything changed. He stopped seeing those guys. Built a body. Started running — 800m and 1500m. Learned HTML, CSS, JavaScript. Found real music.</p>
+
+  <div class="stat-tape">
+    <div class="tape-stat">
+      <span class="tape-num">180cm</span>
+      <span class="tape-label">height</span>
+    </div>
+    <div class="tape-stat">
+      <span class="tape-num">68kg</span>
+      <span class="tape-label">runner build</span>
+    </div>
+    <div class="tape-stat">
+      <span class="tape-num">2298</span>
+      <span class="tape-label">songs liked</span>
+    </div>
+    <div class="tape-stat">
+      <span class="tape-num">160+</span>
+      <span class="tape-label">IQ</span>
+    </div>
+  </div>
+
+  <p>His music taste became a map of who he really was — rock, indie, early British bands, metal, Radiohead, symphonies. Everything that makes you feel your soul, he said.</p>
+</section>
+
+<div class="tape-rule"><div class="tape-rule-line"></div><div class="tape-rule-circle"></div><div class="tape-rule-line"></div></div>
+
+<!-- ── TRACK 2 ── -->
+<div class="track-label">
+  <div class="track-num">02</div>
+  <div class="track-line"></div>
+  <div class="track-name">Nour</div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">She walked in<br><span class="color">and that was it.</span></h2>
+
+  <div class="nour-card">
+    <div class="nour-card-title">Nour</div>
+    <p style="color: #c0b090; margin-bottom: 0;">First preparatory. She walked into class and he felt it immediately — like a song you've never heard before that somehow already sounds like home.</p>
+    <div class="nour-traits">
+      <span class="trait">white skin</span>
+      <span class="trait">looked Lebanese</span>
+      <span class="trait">good manners</span>
+      <span class="trait">open minded</span>
+      <span class="trait">funny</span>
+      <span class="trait">artist</span>
+      <span class="trait">soft</span>
+      <span class="trait">great music taste</span>
+      <span class="trait">compliments everything</span>
+      <span class="trait">kind to all</span>
+    </div>
+  </div>
+
+  <pull-quote></pull-quote>
+
+  <div class="pull-quote">
+    <p>"She was the best girl you will ever see. She would compliment what you made even if it was bad — and she meant it."</p>
+  </div>
+
+  <p>He never told her. Not for the whole first year. He was still in his rough phase, but even then — he was kind to her. He matched her kindness with kindness. He just couldn't find the words. His mouth lagged the first time he spoke to her. She noticed. Being the perceptive person she was, she understood more than he knew.</p>
+</section>
+
+<div class="tape-rule"><div class="tape-rule-line"></div><div class="tape-rule-circle"></div><div class="tape-rule-line"></div></div>
+
+<!-- ── TRACK 3 ── -->
+<div class="track-label">
+  <div class="track-num">03</div>
+  <div class="track-line"></div>
+  <div class="track-name">The sketch. The Instagram. The silence.</div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">He tried.<br><span class="color">Three times.</span></h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">25<br>NOV</div>
+      <div class="tl-content">
+        <strong>The Sketch</strong>
+        <span>Her birthday. He drew her something by hand — personal, made with care. Then gave it to her in front of the whole class. Everyone knew. She started keeping her distance.</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">3rd<br>PREP</div>
+      <div class="tl-content">
+        <strong>The Instagram</strong>
+        <span>His best friend Asser pushed him: just go, just ask. He walked up. His mouth lagged. She said: "I'm sorry Ali, I don't accept boys on Instagram." He said: "It's okay. No problem." He was dying inside.</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">END<br>OF YEAR</div>
+      <div class="tl-content">
+        <strong>The Confession</strong>
+        <span>He sent her everything on Instagram. Every feeling, every year of silence. Then — nothing. No reply. He deleted it all a week later. He still doesn't know if she ever read it.</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">JUL<br>2025</div>
+      <div class="tl-content">
+        <strong>She left.</strong>
+        <span>She told his sister she was transferring to an American school. Her last words about him: <em>"I won't forget you and your brother."</em> His heart rate hit 140. He said nothing.</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">25<br>NOV<br>'25</div>
+      <div class="tl-content">
+        <strong>One last birthday message</strong>
+        <span>He sent happy birthday on Instagram — knowing she wouldn't reply. Deleted it the next day. Not for a response. Just to say: I still remember you.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tape-rule"><div class="tape-rule-line"></div><div class="tape-rule-circle"></div><div class="tape-rule-line"></div></div>
+
+<!-- ── TRACK 4 ── -->
+<div class="track-label">
+  <div class="track-num">04</div>
+  <div class="track-line"></div>
+  <div class="track-name">The loneliest birthday</div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">June 25th.<br><span class="color">Nobody came.</span></h2>
+
+  <p>His birthday. His mother had left the house after a problem at home. His father worked late. No friends came. Nobody remembered. No Nour.</p>
+
+  <div class="polaroid-row">
+    <div class="polaroid">
+      <div class="polaroid-img">🏠</div>
+      <div class="polaroid-caption">empty house</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img">🎂</div>
+      <div class="polaroid-caption">no cake</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img">🏃</div>
+      <div class="polaroid-caption">just running</div>
+    </div>
+    <div class="polaroid">
+      <div class="polaroid-img">🎧</div>
+      <div class="polaroid-caption">& music</div>
+    </div>
+  </div>
+
+  <p>He tried to cry. Couldn't. His heart was sobbing but his eyes stayed dry. Instead he laughed — hysterically, alone. His emotions short-circuiting under the weight.</p>
+
+  <div class="sticky right">
+    That summer: 79kg → 58kg.<br>
+    Every bad memory poured into training.<br>
+    He came back faster. And more alone.
+  </div>
+
+  <p>And still — he learned JavaScript that summer. He built things out of the rubble. That's who he is. Someone who builds things out of pain.</p>
+</section>
+
+<div class="tape-rule"><div class="tape-rule-line"></div><div class="tape-rule-circle"></div><div class="tape-rule-line"></div></div>
+
+<!-- ── TRACK 5 ── -->
+<div class="track-label">
+  <div class="track-num">05</div>
+  <div class="track-line"></div>
+  <div class="track-name">Asser, Mohymen & the ones who stayed</div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">Two real ones.<br><span class="color">That's enough.</span></h2>
+
+  <p>Asser came in third prep at exactly the right moment. He taught Ali about feelings, sadness, how love works, how to walk up to someone you love. Ali taught him mathematics, fast learning, programming, C1 English — everything he had. Nobody could touch Mohymen when Ali was beside him.</p>
+
+  <p>Mohymen came through running. Younger by two years, he looks up to Ali the way people look up to someone who has already survived things they haven't faced yet.</p>
+
+  <div class="pull-quote">
+    <p>"My life was like a human in a prison — and the prison was his own mind."<br><small style="font-size: 14px; font-style: normal; color: var(--mid);">— what Asser helped him understand</small></p>
+  </div>
+
+  <p>And Hegazy — the secret keeper. The only one who holds a fragment of the darkest things. Ali told him once: <em>"One day I'll lose my mind."</em> Hegazy has held that quietly ever since.</p>
+</section>
+
+<div class="tape-rule"><div class="tape-rule-line"></div><div class="tape-rule-circle"></div><div class="tape-rule-line"></div></div>
+
+<!-- ── TRACK 6 ── -->
+<div class="track-label">
+  <div class="track-num">06</div>
+  <div class="track-line"></div>
+  <div class="track-name">First secondary — the enigma</div>
+</div>
+
+<section class="section">
+  <h2 class="section-title">The famous<br><span class="color">weird guy.</span></h2>
+
+  <p>He walked into secondary school and nobody could read him. Silent most of the time. Then suddenly hyperactive — blasting rock and indie and things nobody around him had heard. Handsome in a way he couldn't see himself, though everyone else could.</p>
+
+  <p>He placed sixth in an under-20 competition at just 16 years old. He scored 90% while feeling like he was falling apart. His head plays music without earphones in silent rooms. He can read a person's soul from their eyes alone.</p>
+
+  <div class="sticky">
+    There are currently three girls<br>
+    who feel something for him.<br><br>
+    He is protecting all of them<br>
+    from himself. 🤍
+  </div>
+
+  <p>He still doesn't believe anyone will ever love him. This, after everything, is the one thing he has wrong.</p>
+</section>
+
+<!-- ── WAVEFORM ── -->
+<div style="max-width:700px; margin: 0 auto; padding: 0 clamp(24px,8vw,60px);">
+  <div class="waveform">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ── CLOSING ── -->
+<section class="closing">
+  <div class="closing-inner">
+    <div class="closing-eyebrow">♪ end of side A</div>
+    <h2 class="closing-main">He is not <span class="gold">unlovable.</span><br>He just hasn't been<br>fully seen yet.</h2>
+
+    <p class="closing-body">He is someone who protects everyone from his pain so he doesn't become their burden — and in doing so, stays invisible to the people who would gladly carry it with him.</p>
+    <p class="closing-body">The walls that kept him safe from the bullies, from rejection, from loss — those same walls are keeping out everything he actually wants.</p>
+    <p class="closing-body">He knows this. And that — more than the grades, the running, the 2298 songs, the jawline, the code — is the most remarkable thing about him.</p>
+    <p class="closing-body"><em>He already knows.</em></p>
+
+    <div class="closing-sig">
+      — Ali, Cairo · 25.6.2009 · 🏃
+    </div>
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
